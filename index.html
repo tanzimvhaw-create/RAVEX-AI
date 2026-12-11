@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAVEX AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b14;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{text-align:center;padding:22px}
+.logo{font-size:34px;font-weight:900;color:#8b5cf6}
+header p{color:#aaa}
+.card{
+ background:#141a29;padding:20px;
+ border:1px solid #293248;border-radius:16px;
+ margin:15px 0;
+}
+h2{font-size:19px}
+label{display:block;margin:15px 0 8px;color:#bbb}
+select,textarea{
+ width:100%;padding:14px;background:#0b1020;
+ color:white;border:1px solid #39445e;
+ border-radius:10px;font-size:15px;
+}
+textarea{height:110px;resize:vertical}
+button{
+ border:0;border-radius:10px;padding:14px;
+ font-size:15px;font-weight:bold;cursor:pointer;
+}
+.generate{
+ width:100%;background:#8155ff;color:white;
+ margin-top:18px;
+}
+.secondary{background:#242c40;color:white}
+#result{
+ display:none;text-align:center;padding:20px;
+ color:#b9a3ff;
+}
+footer{text-align:center;color:#777;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">⚡ RAVEX AI</div>
+ <p>AI Video & Image Generator</p>
+</header>
+
+<div class="card">
+ <h2>🎬 Create with AI</h2>
+
+ <label>Generation Type</label>
+ <select id="type">
+  <option value="video">AI Video</option>
+  <option value="image">AI Image</option>
+ </select>
+
+ <label>Describe your idea</label>
+ <textarea id="prompt" placeholder="Describe your video or image..."></textarea>
+
+ <label>Duration</label>
+ <select id="duration">
+  <option value="15">15 Seconds</option>
+ </select>
+
+ <label>Quality</label>
+ <select id="quality">
+  <option>HD</option>
+  <option>Full HD</option>
+  <option>4K</option>
+ </select>
+
+ <label>Language</label>
+ <select id="language">
+  <option>English</option>
+  <option>বাংলা</option>
+ </select>
+
+ <button class="generate" onclick="generate()">
+  ✨ Generate with RAVEX AI
+ </button>
+</div>
+
+<div class="card" id="result">
+ <h2>⚡ RAVEX AI</h2>
+ <p id="message"></p>
+</div>
+
+<footer>
+ RAVEX AI © 2026
+</footer>
+
+<script>
+function generate(){
+ const prompt=document.getElementById('prompt').value.trim();
+ const type=document.getElementById('type').value;
+ const result=document.getElementById('result');
+ const message=document.getElementById('message');
+
+ if(!prompt){
+  alert("Please describe your idea first!");
+  return;
+ }
+
+ result.style.display="block";
+ message.innerText=
+ "Your "+type+" request is ready. Connect an AI generation API to create the actual result.";
+}
+</script>
+
+</body>
+</html>
